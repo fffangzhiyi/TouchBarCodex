@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+PACKAGE_DIR="/Users/Boen/TouchBarCodex"
+PID_FILE="$PACKAGE_DIR/.build/touchbarcodex.pid"
+
+if [ ! -f "$PID_FILE" ]; then
+    echo "TouchBarCodex is not running."
+    exit 0
+fi
+
+APP_PID="$(cat "$PID_FILE")"
+
+if kill -0 "$APP_PID" 2>/dev/null; then
+    kill "$APP_PID"
+    echo "TouchBarCodex stopped. PID: $APP_PID"
+else
+    echo "TouchBarCodex process was not running."
+fi
+
+rm -f "$PID_FILE"

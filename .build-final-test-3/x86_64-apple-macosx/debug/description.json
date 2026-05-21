@@ -1,0 +1,940 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.xctest/Contents/MacOS/TouchBarCodexPackageTests",
+      "packagePath" : "/Users/Boen/TouchBarCodex",
+      "productName" : "TouchBarCodexPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.TouchBarCodex-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/sources",
+      "importPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/AppDelegate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexAppMonitor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaParser.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaStreamReader.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaTouchBarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaViewModel.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/SegmentedProgressView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/TouchBarController.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "TouchBarCodex",
+      "moduleOutputPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodex.swiftmodule",
+      "objects" : [
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaParser.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaStreamReader.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaTouchBarView.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaViewModel.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/SegmentedProgressView.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarController.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarCodex-Swift.h",
+        "-swift-version",
+        "6",
+        "-F",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "touchbarcodex",
+        "-disable-sandbox"
+      ],
+      "outputFileMapPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaParser.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaStreamReader.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaTouchBarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaViewModel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/SegmentedProgressView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodex.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/AppDelegate.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexAppMonitor.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaModels.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaParser.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaStreamReader.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaTouchBarView.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaViewModel.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/SegmentedProgressView.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/TouchBarController.swift"
+      ],
+      "tempsPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.TouchBarCodexPackageTests-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/sources",
+      "importPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodexTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "TouchBarCodexPackageTests",
+      "moduleOutputPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodexPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/TouchBarCodexPackageTests-Swift.h",
+        "-F",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "touchbarcodex",
+        "-disable-sandbox"
+      ],
+      "outputFileMapPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodexPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.TouchBarCodexRunner-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build/sources",
+      "importPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodexRunner/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodex.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "TouchBarCodexRunner",
+      "moduleOutputPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodexRunner.swiftmodule",
+      "objects" : [
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "TouchBarCodexRunner_main",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-F",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "touchbarcodex",
+        "-disable-sandbox"
+      ],
+      "outputFileMapPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodexRunner.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodexRunner/main.swift"
+      ],
+      "tempsPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.TouchBarCodexTests-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/sources",
+      "importPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Tests/TouchBarCodexTests/QuotaParserTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Tests/TouchBarCodexTests/QuotaViewModelTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodex.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "TouchBarCodexTests",
+      "moduleOutputPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodexTests.swiftmodule",
+      "objects" : [
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/QuotaParserTests.swift.o",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/QuotaViewModelTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-F",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "touchbarcodex",
+        "-disable-sandbox"
+      ],
+      "outputFileMapPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/QuotaParserTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/QuotaViewModelTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules/TouchBarCodexTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/Boen/TouchBarCodex/Tests/TouchBarCodexTests/QuotaParserTests.swift",
+        "/Users/Boen/TouchBarCodex/Tests/TouchBarCodexTests/QuotaViewModelTests.swift"
+      ],
+      "tempsPath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "TouchBarCodex" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "TouchBarCodex",
+      "-package-name",
+      "touchbarcodex",
+      "-incremental",
+      "-c",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/AppDelegate.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexAppMonitor.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaModels.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaParser.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaStreamReader.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaTouchBarView.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaViewModel.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/SegmentedProgressView.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/TouchBarController.swift",
+      "-I",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarCodex-Swift.h",
+      "-swift-version",
+      "6",
+      "-F",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "touchbarcodex",
+      "-disable-sandbox",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "TouchBarCodexPackageTests" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "TouchBarCodexPackageTests",
+      "-package-name",
+      "touchbarcodex",
+      "-incremental",
+      "-c",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/TouchBarCodexPackageTests-Swift.h",
+      "-F",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "touchbarcodex",
+      "-disable-sandbox",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "TouchBarCodexRunner" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "TouchBarCodexRunner",
+      "-package-name",
+      "touchbarcodex",
+      "-incremental",
+      "-c",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodexRunner/main.swift",
+      "-I",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "TouchBarCodexRunner_main",
+      "-parse-as-library",
+      "-swift-version",
+      "6",
+      "-F",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "touchbarcodex",
+      "-disable-sandbox",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "TouchBarCodexTests" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "TouchBarCodexTests",
+      "-package-name",
+      "touchbarcodex",
+      "-incremental",
+      "-c",
+      "/Users/Boen/TouchBarCodex/Tests/TouchBarCodexTests/QuotaParserTests.swift",
+      "/Users/Boen/TouchBarCodex/Tests/TouchBarCodexTests/QuotaViewModelTests.swift",
+      "-I",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "6",
+      "-F",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "touchbarcodex",
+      "-disable-sandbox",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "TouchBarCodex" : [
+
+    ],
+    "TouchBarCodexPackageTests" : [
+      "TouchBarCodexTests",
+      "TouchBarCodex"
+    ],
+    "TouchBarCodexRunner" : [
+      "TouchBarCodex"
+    ],
+    "TouchBarCodexTests" : [
+      "TouchBarCodex"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "enableAllTraits" : false
+  },
+  "writeCommands" : {
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex-entitlement.plist"
+    },
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/AppDelegate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexAppMonitor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaParser.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaStreamReader.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaTouchBarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaViewModel.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/SegmentedProgressView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/TouchBarController.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/sources"
+    },
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaParser.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaStreamReader.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaTouchBarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaViewModel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/SegmentedProgressView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build/main.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.product/Objects.LinkFileList"
+    },
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/sources"
+    },
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaParser.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaStreamReader.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaTouchBarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaViewModel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/SegmentedProgressView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/QuotaParserTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/QuotaViewModelTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodexRunner/main.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexRunner.build/sources"
+    },
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Tests/TouchBarCodexTests/QuotaParserTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Tests/TouchBarCodexTests/QuotaViewModelTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/TouchBarCodexTests.build/sources"
+    },
+    "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/Boen/TouchBarCodex/.build-final-test-3/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}

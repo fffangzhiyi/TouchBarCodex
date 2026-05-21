@@ -1,0 +1,71 @@
+{
+  "": {
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/master.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/AppDelegate.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexAppMonitor.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/PrivateTouchBarSupport.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/PrivateTouchBarSupport.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/PrivateTouchBarSupport.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/PrivateTouchBarSupport~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/PrivateTouchBarSupport.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaModels.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaParser.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaParser.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaParser.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaParser.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaStreamReader.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaStreamReader.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaStreamReader.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaStreamReader~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaStreamReader.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaTouchBarView.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaTouchBarView.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaTouchBarView.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaTouchBarView~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaTouchBarView.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaViewModel.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaViewModel.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaViewModel.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaViewModel~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaViewModel.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/SegmentedProgressView.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/SegmentedProgressView.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/SegmentedProgressView.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/SegmentedProgressView~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/SegmentedProgressView.swiftdeps"
+  },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/TouchBarController.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarController.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarController.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarController~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarController.swiftdeps"
+  }
+}
