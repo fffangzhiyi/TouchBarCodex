@@ -17,6 +17,8 @@ import Testing
     #expect(state.availability == .available)
     #expect(state.primaryRemainingPercent == 85)
     #expect(state.secondaryRemainingPercent == 55)
+    #expect(state.primaryPercentText == "[85%]")
+    #expect(state.secondaryPercentText == "[55%]")
     #expect(state.primaryColor == .green)
     #expect(state.secondaryColor == .yellow)
     #expect(state.combinedCountdownText == "2h 12m · 6d 7h")
@@ -50,7 +52,9 @@ import Testing
 
 @Test func waitingAndUnavailableStatesUseSpecifiedText() {
     #expect(QuotaViewModel.waitingState.combinedCountdownText == "--")
+    #expect(QuotaViewModel.waitingState.primaryPercentText == "[--]")
     #expect(QuotaViewModel.waitingState.availability == .waiting)
     #expect(QuotaViewModel.unavailableState.combinedCountdownText == "Unavailable")
+    #expect(QuotaViewModel.unavailableState.primaryPercentText == "[--]")
     #expect(QuotaViewModel.unavailableState.availability == .unavailable)
 }

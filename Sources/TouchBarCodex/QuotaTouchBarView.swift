@@ -4,10 +4,12 @@
 final class QuotaTouchBarView: NSView {
     private let primaryProgress = SegmentedProgressView()
     private let secondaryProgress = SegmentedProgressView()
+    private let primaryPercentLabel = NSTextField(labelWithString: "[--]")
+    private let secondaryPercentLabel = NSTextField(labelWithString: "[--]")
     private let countdownLabel = NSTextField(labelWithString: "--")
 
     init() {
-        super.init(frame: NSRect(x: 0, y: 0, width: 260, height: 30))
+        super.init(frame: NSRect(x: 0, y: 0, width: 360, height: 30))
         setup()
         update(with: QuotaViewModel.waitingState)
     }
@@ -19,6 +21,8 @@ final class QuotaTouchBarView: NSView {
     func update(with state: QuotaDisplayState) {
         primaryProgress.update(percent: state.primaryRemainingPercent, color: state.primaryColor)
         secondaryProgress.update(percent: state.secondaryRemainingPercent, color: state.secondaryColor)
+        primaryPercentLabel.stringValue = state.primaryPercentText
+        secondaryPercentLabel.stringValue = state.secondaryPercentText
         countdownLabel.stringValue = state.combinedCountdownText
     }
 
@@ -29,8 +33,8 @@ final class QuotaTouchBarView: NSView {
         root.spacing = 8
         root.translatesAutoresizingMaskIntoConstraints = false
 
-        root.addArrangedSubview(group(label: "5H", progress: primaryProgress))
-        root.addArrangedSubview(group(label: "Week", progress: secondaryProgress))
+        root.addArrangedSubview(group(label: "5H", progress: primaryProgress, percentLabel: primaryPercentLabel))
+        root.addArrangedSubview(group(label: "Week", progress: secondaryProgress, percentLabel: secondaryPercentLabel))
 
         countdownLabel.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium)
         countdownLabel.textColor = .secondaryLabelColor
@@ -45,7 +49,7 @@ final class QuotaTouchBarView: NSView {
         ])
     }
 
-    private func group(label: String, progress: SegmentedProgressView) -> NSView {
+    private func group(label: String, progress: SegmentedProgressView, percentLabel: NSTextField) -> NSView {
         let stack = NSStackView()
         stack.orientation = .horizontal
         stack.alignment = .centerY
@@ -56,8 +60,13 @@ final class QuotaTouchBarView: NSView {
         labelView.textColor = .labelColor
         labelView.setContentCompressionResistancePriority(.required, for: .horizontal)
 
+        percentLabel.font = .monospacedDigitSystemFont(ofSize: 10, weight: .medium)
+        percentLabel.textColor = .tertiaryLabelColor
+        percentLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+
         stack.addArrangedSubview(labelView)
         stack.addArrangedSubview(progress)
+        stack.addArrangedSubview(percentLabel)
 
         return stack
     }

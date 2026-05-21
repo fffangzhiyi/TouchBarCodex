@@ -4,6 +4,8 @@ enum QuotaViewModel {
     static let waitingState = QuotaDisplayState(
         primaryRemainingPercent: 0,
         secondaryRemainingPercent: 0,
+        primaryPercentText: "[--]",
+        secondaryPercentText: "[--]",
         primaryColor: .gray,
         secondaryColor: .gray,
         primaryCountdownText: "--",
@@ -16,6 +18,8 @@ enum QuotaViewModel {
     static let unavailableState = QuotaDisplayState(
         primaryRemainingPercent: 0,
         secondaryRemainingPercent: 0,
+        primaryPercentText: "[--]",
+        secondaryPercentText: "[--]",
         primaryColor: .gray,
         secondaryColor: .gray,
         primaryCountdownText: "Unavailable",
@@ -34,6 +38,8 @@ enum QuotaViewModel {
         return QuotaDisplayState(
             primaryRemainingPercent: primaryRemaining,
             secondaryRemainingPercent: secondaryRemaining,
+            primaryPercentText: percentText(forRemainingPercent: primaryRemaining),
+            secondaryPercentText: percentText(forRemainingPercent: secondaryRemaining),
             primaryColor: color(forRemainingPercent: primaryRemaining),
             secondaryColor: color(forRemainingPercent: secondaryRemaining),
             primaryCountdownText: primaryCountdown,
@@ -75,5 +81,9 @@ enum QuotaViewModel {
         }
 
         return "\(minutes)m"
+    }
+
+    static func percentText(forRemainingPercent remainingPercent: Double) -> String {
+        "[\(Int(remainingPercent.rounded()))%]"
     }
 }

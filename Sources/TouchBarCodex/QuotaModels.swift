@@ -24,6 +24,8 @@ enum QuotaAvailability: Equatable {
 struct QuotaDisplayState: Equatable {
     let primaryRemainingPercent: Double
     let secondaryRemainingPercent: Double
+    let primaryPercentText: String
+    let secondaryPercentText: String
     let primaryColor: QuotaColor
     let secondaryColor: QuotaColor
     let primaryCountdownText: String

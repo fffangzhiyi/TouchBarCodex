@@ -9,7 +9,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private var appMonitor: CodexAppMonitor?
     private var countdownTimer: Timer?
-    private var fallbackTimer: Timer?
+    private var pollTimer: Timer?
     private var currentSession: CodexSession?
     private var lastSnapshot: QuotaSnapshot?
 
@@ -41,7 +41,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     public func applicationWillTerminate(_ notification: Notification) {
         countdownTimer?.invalidate()
-        fallbackTimer?.invalidate()
+        pollTimer?.invalidate()
         appMonitor?.stop()
         reader.stop()
     }
@@ -64,9 +64,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private func deactivateForCodex() {
         touchBarController.hide()
         countdownTimer?.invalidate()
-        fallbackTimer?.invalidate()
+        pollTimer?.invalidate()
         countdownTimer = nil
-        fallbackTimer = nil
+        pollTimer = nil
         reader.stop()
         currentSession = nil
     }
@@ -79,30 +79,28 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        guard session != currentSession else {
+        if session != currentSession {
+            currentSession = session
+            reader.start(filePath: session.rolloutFilePath)
             return
         }
 
-        currentSession = session
-        reader.start(filePath: session.rolloutFilePath)
+        reader.rereadTail(filePath: session.rolloutFilePath)
     }
 
     private func startTimers() {
         countdownTimer?.invalidate()
-        fallbackTimer?.invalidate()
+        pollTimer?.invalidate()
 
-        countdownTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+        countdownTimer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.refreshCountdown()
             }
         }
 
-        fallbackTimer = Timer.scheduledTimer(withTimeInterval: 120, repeats: true) { [weak self] _ in
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.refreshSession()
-                if let path = self?.currentSession?.rolloutFilePath {
-                    self?.reader.rereadTail(filePath: path)
-                }
             }
         }
     }
