@@ -120,42 +120,14 @@ final class QuotaStreamReader: @unchecked Sendable {
     }
 
     private func readTailSnapshot(filePath: String) {
-        guard let data = tailData(filePath: filePath, maxBytes: 256 * 1_024),
-              let text = String(data: data, encoding: .utf8) else {
+        guard let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: filePath) else {
             onUnavailable?()
             return
         }
 
         offset = fileSize(atPath: filePath)
-
-        if let snapshot = QuotaParser.latestSnapshot(in: tailText(text, maxLines: 300)) {
-            lastValidSnapshotAt = Date()
-            onSnapshot?(snapshot)
-        }
-    }
-
-    private func tailText(_ text: String, maxLines: Int) -> String {
-        let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
-        return lines.suffix(maxLines).joined(separator: "\n")
-    }
-
-    private func tailData(filePath: String, maxBytes: UInt64) -> Data? {
-        guard let handle = try? FileHandle(forReadingFrom: URL(fileURLWithPath: filePath)) else {
-            return nil
-        }
-
-        defer {
-            try? handle.close()
-        }
-
-        do {
-            let size = try handle.seekToEnd()
-            let startOffset = size > maxBytes ? size - maxBytes : 0
-            try handle.seek(toOffset: startOffset)
-            return try handle.readToEnd()
-        } catch {
-            return nil
-        }
+        lastValidSnapshotAt = Date()
+        onSnapshot?(snapshot)
     }
 
     private func fileSize(atPath path: String) -> UInt64 {
