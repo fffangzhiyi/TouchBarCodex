@@ -5,6 +5,7 @@ import Foundation
 final class CodexAppMonitor {
     private let workspace: NSWorkspace
     private var observer: Any?
+    private var pollTimer: Timer?
     private let onChange: (Bool) -> Void
 
     private(set) var isCodexActive = false
@@ -27,6 +28,13 @@ final class CodexAppMonitor {
             }
         }
 
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            Task { @MainActor in
+                self.update(activeApplication: self.workspace.frontmostApplication)
+            }
+        }
+
         update(activeApplication: workspace.frontmostApplication)
     }
 
@@ -35,6 +43,9 @@ final class CodexAppMonitor {
             workspace.notificationCenter.removeObserver(observer)
             self.observer = nil
         }
+
+        pollTimer?.invalidate()
+        pollTimer = nil
     }
 
     private func update(activeApplication: NSRunningApplication?) {
@@ -51,6 +62,11 @@ final class CodexAppMonitor {
         let bundleIdentifier = application.bundleIdentifier?.lowercased() ?? ""
         let localizedName = application.localizedName?.lowercased() ?? ""
 
-        return bundleIdentifier.contains("codex") || localizedName.contains("codex")
+        return bundleIdentifier.contains("codex")
+            || bundleIdentifier.contains("openai")
+            || bundleIdentifier.contains("chatgpt")
+            || localizedName.contains("codex")
+            || localizedName.contains("chatgpt")
+            || localizedName.contains("openai")
     }
 }

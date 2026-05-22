@@ -29,7 +29,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         reader.onUnavailable = { [weak self] in
             DispatchQueue.main.async {
-                self?.touchBarController.update(with: QuotaViewModel.unavailableState)
+                self?.handleReaderUnavailable()
             }
         }
 
@@ -116,11 +116,55 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func handle(snapshot: QuotaSnapshot) {
         if let lastSnapshot, snapshot.capturedAt < lastSnapshot.capturedAt {
+            let mergedSnapshot = mergeContextIfNeeded(from: snapshot, into: lastSnapshot)
+            self.lastSnapshot = mergedSnapshot
+            touchBarController.update(with: QuotaViewModel.displayState(from: mergedSnapshot))
             return
         }
 
-        lastSnapshot = snapshot
-        touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
+        let mergedSnapshot = merge(snapshot: snapshot, into: lastSnapshot)
+        lastSnapshot = mergedSnapshot
+        touchBarController.update(with: QuotaViewModel.displayState(from: mergedSnapshot))
+    }
+
+    private func mergeContextIfNeeded(from snapshot: QuotaSnapshot, into previousSnapshot: QuotaSnapshot) -> QuotaSnapshot {
+        guard previousSnapshot.contextUsedTokens == nil || previousSnapshot.contextWindowTokens == nil else {
+            return previousSnapshot
+        }
+
+        return QuotaSnapshot(
+            primaryUsedPercent: previousSnapshot.primaryUsedPercent,
+            primaryResetAt: previousSnapshot.primaryResetAt,
+            secondaryUsedPercent: previousSnapshot.secondaryUsedPercent,
+            secondaryResetAt: previousSnapshot.secondaryResetAt,
+            contextUsedTokens: previousSnapshot.contextUsedTokens ?? snapshot.contextUsedTokens,
+            contextWindowTokens: previousSnapshot.contextWindowTokens ?? snapshot.contextWindowTokens,
+            capturedAt: previousSnapshot.capturedAt
+        )
+    }
+
+    private func merge(snapshot: QuotaSnapshot, into previousSnapshot: QuotaSnapshot?) -> QuotaSnapshot {
+        guard let previousSnapshot else {
+            return snapshot
+        }
+
+        return QuotaSnapshot(
+            primaryUsedPercent: snapshot.primaryUsedPercent,
+            primaryResetAt: snapshot.primaryResetAt,
+            secondaryUsedPercent: snapshot.secondaryUsedPercent,
+            secondaryResetAt: snapshot.secondaryResetAt,
+            contextUsedTokens: snapshot.contextUsedTokens ?? previousSnapshot.contextUsedTokens,
+            contextWindowTokens: snapshot.contextWindowTokens ?? previousSnapshot.contextWindowTokens,
+            capturedAt: snapshot.capturedAt
+        )
+    }
+
+    private func handleReaderUnavailable() {
+        guard lastSnapshot == nil else {
+            return
+        }
+
+        touchBarController.update(with: QuotaViewModel.unavailableState)
     }
 
     private func refreshCountdown() {

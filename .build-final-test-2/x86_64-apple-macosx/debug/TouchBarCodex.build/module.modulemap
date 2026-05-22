@@ -1,4 +1,0 @@
-module TouchBarCodex {
-    header "/Users/Boen/TouchBarCodex/.build-final-test-2/x86_64-apple-macosx/debug/TouchBarCodex.build/TouchBarCodex-Swift.h"
-    requires objc
-}

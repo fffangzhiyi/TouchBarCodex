@@ -5,6 +5,8 @@ struct QuotaSnapshot: Equatable {
     let primaryResetAt: Date
     let secondaryUsedPercent: Double
     let secondaryResetAt: Date
+    let contextUsedTokens: Double?
+    let contextWindowTokens: Double?
     let capturedAt: Date
 }
 
@@ -24,10 +26,13 @@ enum QuotaAvailability: Equatable {
 struct QuotaDisplayState: Equatable {
     let primaryRemainingPercent: Double
     let secondaryRemainingPercent: Double
+    let contextRemainingPercent: Double
     let primaryPercentText: String
     let secondaryPercentText: String
+    let contextPercentText: String
     let primaryColor: QuotaColor
     let secondaryColor: QuotaColor
+    let contextColor: QuotaColor
     let primaryCountdownText: String
     let secondaryCountdownText: String
     let combinedCountdownText: String

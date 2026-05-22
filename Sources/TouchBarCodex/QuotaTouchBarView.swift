@@ -6,12 +6,14 @@ final class QuotaTouchBarView: NSView {
 
     private let primaryProgress = SegmentedProgressView()
     private let secondaryProgress = SegmentedProgressView()
+    private let contextProgress = SegmentedProgressView()
     private let primaryPercentLabel = NSTextField(labelWithString: "[--]")
     private let secondaryPercentLabel = NSTextField(labelWithString: "[--]")
+    private let contextPercentLabel = NSTextField(labelWithString: "[--]")
     private let countdownLabel = NSTextField(labelWithString: "--")
 
     init() {
-        super.init(frame: NSRect(x: 0, y: 0, width: 408, height: 30))
+        super.init(frame: NSRect(x: 0, y: 0, width: 536, height: 30))
         setup()
         update(with: QuotaViewModel.waitingState)
     }
@@ -23,8 +25,10 @@ final class QuotaTouchBarView: NSView {
     func update(with state: QuotaDisplayState) {
         primaryProgress.update(percent: state.primaryRemainingPercent, color: state.primaryColor)
         secondaryProgress.update(percent: state.secondaryRemainingPercent, color: state.secondaryColor)
+        contextProgress.update(percent: state.contextRemainingPercent, color: state.contextColor)
         primaryPercentLabel.stringValue = state.primaryPercentText
         secondaryPercentLabel.stringValue = state.secondaryPercentText
+        contextPercentLabel.stringValue = state.contextPercentText
         countdownLabel.stringValue = state.combinedCountdownText
     }
 
@@ -37,6 +41,7 @@ final class QuotaTouchBarView: NSView {
 
         root.addArrangedSubview(group(label: "5H", progress: primaryProgress, percentLabel: primaryPercentLabel))
         root.addArrangedSubview(group(label: "Week", progress: secondaryProgress, percentLabel: secondaryPercentLabel))
+        root.addArrangedSubview(group(label: "Ctx", progress: contextProgress, percentLabel: contextPercentLabel))
 
         countdownLabel.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium)
         countdownLabel.textColor = .secondaryLabelColor

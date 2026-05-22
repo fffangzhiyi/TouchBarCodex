@@ -3,12 +3,15 @@
 # SwiftPM build output
 .build/
 .build-*/
+.swiftpm/
 
 # Local compiler/module caches
 .module-cache/
+ModuleCache/
 
 # Xcode / Swift user state
 DerivedData/
+*.dSYM/
 *.xcuserstate
 *.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/
@@ -16,4 +19,3 @@ DerivedData/
 # Debug logs and local runtime state
 *.log
 *.pid
-

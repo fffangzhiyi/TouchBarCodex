@@ -47,6 +47,17 @@ import Testing
     #expect(snapshot.capturedAt == Date(timeIntervalSince1970: 1_779_427_638.364))
 }
 
+@Test func parsesContextWindowFromTokenCountLine() throws {
+    let line = """
+    {"timestamp":"2026-05-22T05:53:30.661Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":129200},"model_context_window":258400},"rate_limits":{"primary":{"used_percent":22.0,"window_minutes":300,"resets_at":1779430554},"secondary":{"used_percent":18.0,"window_minutes":10080,"resets_at":1779976803}}}}
+    """
+
+    let snapshot = try #require(QuotaParser.snapshot(fromLine: line))
+
+    #expect(snapshot.contextUsedTokens == 129_200)
+    #expect(snapshot.contextWindowTokens == 258_400)
+}
+
 @Test func parsesCodexRateLimitLogBody() throws {
     let body = #"""
     session_loop: websocket event: {"type":"codex.rate_limits","plan_type":"plus","rate_limits":{"allowed":true,"limit_reached":false,"primary":{"used_percent":22,"window_minutes":300,"reset_after_seconds":2915,"reset_at":1779430554},"secondary":{"used_percent":18,"window_minutes":10080,"reset_after_seconds":549163,"reset_at":1779976803}},"code_review_rate_limits":null,"additional_rate_limits":null,"credits":null,"promo":null}
@@ -61,5 +72,7 @@ import Testing
 
     #expect(snapshot.primaryUsedPercent == 22)
     #expect(snapshot.secondaryUsedPercent == 18)
+    #expect(snapshot.contextUsedTokens == nil)
+    #expect(snapshot.contextWindowTokens == nil)
     #expect(snapshot.primaryResetAt.timeIntervalSince1970 == 1_779_430_554)
 }

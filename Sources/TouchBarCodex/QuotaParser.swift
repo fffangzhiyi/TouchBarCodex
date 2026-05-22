@@ -25,7 +25,8 @@ enum QuotaParser {
         }
 
         let resolvedCapturedAt = eventTimestamp(from: object) ?? capturedAt
-        return snapshot(fromRateLimits: rateLimits, capturedAt: resolvedCapturedAt)
+        let info = payload["info"] as? [String: Any]
+        return snapshot(fromRateLimits: rateLimits, info: info, capturedAt: resolvedCapturedAt)
     }
 
     static func snapshot(fromCodexRateLimitLogBody body: String, capturedAt: Date) -> QuotaSnapshot? {
@@ -42,10 +43,10 @@ enum QuotaParser {
             return nil
         }
 
-        return snapshot(fromRateLimits: rateLimits, capturedAt: capturedAt)
+        return snapshot(fromRateLimits: rateLimits, info: nil, capturedAt: capturedAt)
     }
 
-    private static func snapshot(fromRateLimits rateLimits: [String: Any], capturedAt: Date) -> QuotaSnapshot? {
+    private static func snapshot(fromRateLimits rateLimits: [String: Any], info: [String: Any]?, capturedAt: Date) -> QuotaSnapshot? {
         guard let primary = rateLimits["primary"] as? [String: Any],
               let secondary = rateLimits["secondary"] as? [String: Any],
               let primaryUsedPercent = doubleValue(primary["used_percent"]),
@@ -64,8 +65,18 @@ enum QuotaParser {
             primaryResetAt: Date(timeIntervalSince1970: primaryResetTimestamp),
             secondaryUsedPercent: secondaryUsedPercent,
             secondaryResetAt: Date(timeIntervalSince1970: secondaryResetTimestamp),
+            contextUsedTokens: contextUsedTokens(from: info),
+            contextWindowTokens: doubleValue(info?["model_context_window"]),
             capturedAt: capturedAt
         )
+    }
+
+    private static func contextUsedTokens(from info: [String: Any]?) -> Double? {
+        guard let totalUsage = info?["total_token_usage"] as? [String: Any] else {
+            return nil
+        }
+
+        return doubleValue(totalUsage["total_tokens"])
     }
 
     private static func eventTimestamp(from object: [String: Any]) -> Date? {
