@@ -2,6 +2,8 @@
 
 @MainActor
 final class QuotaTouchBarView: NSView {
+    private static let percentLabelWidth: CGFloat = 42
+
     private let primaryProgress = SegmentedProgressView()
     private let secondaryProgress = SegmentedProgressView()
     private let primaryPercentLabel = NSTextField(labelWithString: "[--]")
@@ -9,7 +11,7 @@ final class QuotaTouchBarView: NSView {
     private let countdownLabel = NSTextField(labelWithString: "--")
 
     init() {
-        super.init(frame: NSRect(x: 0, y: 0, width: 360, height: 30))
+        super.init(frame: NSRect(x: 0, y: 0, width: 408, height: 30))
         setup()
         update(with: QuotaViewModel.waitingState)
     }
@@ -39,6 +41,7 @@ final class QuotaTouchBarView: NSView {
         countdownLabel.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium)
         countdownLabel.textColor = .secondaryLabelColor
         countdownLabel.alignment = .left
+        countdownLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         root.addArrangedSubview(countdownLabel)
 
         addSubview(root)
@@ -62,6 +65,10 @@ final class QuotaTouchBarView: NSView {
 
         percentLabel.font = .monospacedDigitSystemFont(ofSize: 10, weight: .medium)
         percentLabel.textColor = .tertiaryLabelColor
+        percentLabel.alignment = .right
+        percentLabel.translatesAutoresizingMaskIntoConstraints = false
+        percentLabel.widthAnchor.constraint(equalToConstant: Self.percentLabelWidth).isActive = true
+        percentLabel.setContentHuggingPriority(.required, for: .horizontal)
         percentLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
 
         stack.addArrangedSubview(labelView)
