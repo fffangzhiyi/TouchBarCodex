@@ -28,3 +28,28 @@ import Testing
     #expect(snapshot.contextUsedTokens == 7_992_946)
     #expect(snapshot.contextWindowTokens == 258_400)
 }
+
+@Test func findsContextSnapshotWhenRateLimitsAreBroken() throws {
+    let fileURL = FileManager.default.temporaryDirectory
+        .appendingPathComponent(UUID().uuidString)
+        .appendingPathExtension("jsonl")
+    defer {
+        try? FileManager.default.removeItem(at: fileURL)
+    }
+
+    let tokenCountWithInfoOnly = """
+    {"timestamp":"2026-05-22T14:33:30.961Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":50000},"model_context_window":200000}}}
+    """
+    let fileText = """
+    {"type":"event_msg","payload":{"type":"agent_message","message":"before"}}
+    \(tokenCountWithInfoOnly)
+    {"type":"response_item","payload":{"type":"function_call_output","output":"trailing content"}}
+    """
+    try fileText.write(to: fileURL, atomically: true, encoding: .utf8)
+
+    let snapshot = try #require(QuotaFileSnapshotReader.latestContextSnapshot(filePath: fileURL.path))
+
+    #expect(snapshot.contextUsedTokens == 50_000)
+    #expect(snapshot.contextWindowTokens == 200_000)
+    #expect(snapshot.isContextOnly)
+}

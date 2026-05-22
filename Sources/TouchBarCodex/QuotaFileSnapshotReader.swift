@@ -9,6 +9,27 @@ enum QuotaFileSnapshotReader {
         chunkSize: Int = defaultChunkSize,
         maxBytes: Int = defaultMaxBytes
     ) -> QuotaSnapshot? {
+        return scanTail(filePath: filePath, chunkSize: chunkSize, maxBytes: maxBytes) { line in
+            QuotaParser.snapshot(fromLine: line)
+        }
+    }
+
+    static func latestContextSnapshot(
+        filePath: String,
+        chunkSize: Int = defaultChunkSize,
+        maxBytes: Int = defaultMaxBytes
+    ) -> QuotaSnapshot? {
+        return scanTail(filePath: filePath, chunkSize: chunkSize, maxBytes: maxBytes) { line in
+            QuotaParser.contextSnapshot(fromLine: line)
+        }
+    }
+
+    private static func scanTail(
+        filePath: String,
+        chunkSize: Int,
+        maxBytes: Int,
+        parser: (String) -> QuotaSnapshot?
+    ) -> QuotaSnapshot? {
         guard chunkSize > 0,
               maxBytes > 0,
               let handle = try? FileHandle(forReadingFrom: URL(fileURLWithPath: filePath)) else {
@@ -34,7 +55,7 @@ enum QuotaFileSnapshotReader {
                 let chunk = try handle.read(upToCount: Int(readSize)) ?? Data()
                 buffer = chunk + buffer
 
-                if let snapshot = latestSnapshot(in: buffer, startsAtBeginning: startOffset == 0) {
+                if let snapshot = snapshot(in: buffer, startsAtBeginning: startOffset == 0, parser: parser) {
                     return snapshot
                 }
 
@@ -48,7 +69,7 @@ enum QuotaFileSnapshotReader {
         return nil
     }
 
-    private static func latestSnapshot(in data: Data, startsAtBeginning: Bool) -> QuotaSnapshot? {
+    private static func snapshot(in data: Data, startsAtBeginning: Bool, parser: (String) -> QuotaSnapshot?) -> QuotaSnapshot? {
         let text = String(decoding: data, as: UTF8.self)
         var lines = text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
 
@@ -57,7 +78,7 @@ enum QuotaFileSnapshotReader {
         }
 
         for line in lines.reversed() where !line.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            if let snapshot = QuotaParser.snapshot(fromLine: line) {
+            if let snapshot = parser(line) {
                 return snapshot
             }
         }

@@ -36,14 +36,16 @@ enum QuotaViewModel {
     )
 
     static func displayState(from snapshot: QuotaSnapshot, now: Date = Date()) -> QuotaDisplayState {
-        let primaryRemaining = remainingPercent(fromUsedPercent: snapshot.primaryUsedPercent)
-        let secondaryRemaining = remainingPercent(fromUsedPercent: snapshot.secondaryUsedPercent)
+        let effectivePrimaryUsed = now >= snapshot.primaryResetAt ? 0.0 : snapshot.primaryUsedPercent
+        let effectiveSecondaryUsed = now >= snapshot.secondaryResetAt ? 0.0 : snapshot.secondaryUsedPercent
+        let primaryRemaining = remainingPercent(fromUsedPercent: effectivePrimaryUsed)
+        let secondaryRemaining = remainingPercent(fromUsedPercent: effectiveSecondaryUsed)
         let contextRemaining = contextRemainingPercent(
             usedTokens: snapshot.contextUsedTokens,
             windowTokens: snapshot.contextWindowTokens
         )
-        let primaryCountdown = countdownText(until: snapshot.primaryResetAt, now: now)
-        let secondaryCountdown = countdownText(until: snapshot.secondaryResetAt, now: now)
+        let primaryCountdown = countdownText(until: nextReset(after: snapshot.primaryResetAt, windowMinutes: snapshot.primaryWindowMinutes, now: now), now: now)
+        let secondaryCountdown = countdownText(until: nextReset(after: snapshot.secondaryResetAt, windowMinutes: snapshot.secondaryWindowMinutes, now: now), now: now)
 
         return QuotaDisplayState(
             primaryRemainingPercent: primaryRemaining,
@@ -102,6 +104,18 @@ enum QuotaViewModel {
         }
 
         return "\(minutes)m"
+    }
+
+    static func nextReset(after resetAt: Date, windowMinutes: Int, now: Date) -> Date {
+        guard windowMinutes > 0 else {
+            return resetAt
+        }
+
+        var next = resetAt
+        while next <= now {
+            next = next.addingTimeInterval(TimeInterval(windowMinutes * 60))
+        }
+        return next
     }
 
     static func percentText(forRemainingPercent remainingPercent: Double) -> String {

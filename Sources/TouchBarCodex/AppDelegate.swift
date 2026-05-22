@@ -6,11 +6,13 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private let locator = CodexSessionLocator()
     private let logReader = CodexRateLimitLogReader()
     private let reader = QuotaStreamReader()
+    private let oauthReader = CodexOAuthQuotaReader()
     private let touchBarController = TouchBarController()
 
     private var appMonitor: CodexAppMonitor?
     private var countdownTimer: Timer?
     private var pollTimer: Timer?
+    private var oauthTimer: Timer?
     private var currentSession: CodexSession?
     private var lastSnapshot: QuotaSnapshot?
 
@@ -43,6 +45,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     public func applicationWillTerminate(_ notification: Notification) {
         countdownTimer?.invalidate()
         pollTimer?.invalidate()
+        oauthTimer?.invalidate()
         appMonitor?.stop()
         reader.stop()
     }
@@ -60,6 +63,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         if let session = locator.locateActiveSession() {
             currentSession = session
+            if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+                handle(snapshot: ctxSnapshot)
+            }
             if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
                 lastSnapshot = snapshot
                 touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
@@ -80,14 +86,17 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         startTimers()
+        refreshFromOAuth()
     }
 
     private func deactivateForCodex() {
         touchBarController.hide()
         countdownTimer?.invalidate()
         pollTimer?.invalidate()
+        oauthTimer?.invalidate()
         countdownTimer = nil
         pollTimer = nil
+        oauthTimer = nil
         reader.stop()
         currentSession = nil
         clearStoredContext(updateTouchBar: false)
@@ -109,6 +118,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             currentSession = session
             clearContextForSessionChange()
             reader.start(filePath: session.rolloutFilePath)
+            if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+                handle(snapshot: ctxSnapshot)
+            }
             if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
                 handle(snapshot: snapshot)
             }
@@ -124,6 +136,17 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         reader.rereadTail(filePath: session.rolloutFilePath)
     }
 
+    private func refreshFromOAuth() {
+        Task { @MainActor in
+            guard let snapshot = await oauthReader.fetchSnapshot() else {
+                return
+            }
+            let merged = merge(snapshot: snapshot, into: lastSnapshot)
+            lastSnapshot = merged
+            touchBarController.update(with: QuotaViewModel.displayState(from: merged))
+        }
+    }
+
     private func startTimers() {
         countdownTimer?.invalidate()
         pollTimer?.invalidate()
@@ -137,6 +160,13 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         pollTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.pollRefresh()
+            }
+        }
+
+        oauthTimer?.invalidate()
+        oauthTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                self?.refreshFromOAuth()
             }
         }
     }
@@ -162,8 +192,10 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         return QuotaSnapshot(
             primaryUsedPercent: previousSnapshot.primaryUsedPercent,
             primaryResetAt: previousSnapshot.primaryResetAt,
+            primaryWindowMinutes: previousSnapshot.primaryWindowMinutes,
             secondaryUsedPercent: previousSnapshot.secondaryUsedPercent,
             secondaryResetAt: previousSnapshot.secondaryResetAt,
+            secondaryWindowMinutes: previousSnapshot.secondaryWindowMinutes,
             contextUsedTokens: previousSnapshot.contextUsedTokens ?? snapshot.contextUsedTokens,
             contextWindowTokens: previousSnapshot.contextWindowTokens ?? snapshot.contextWindowTokens,
             capturedAt: previousSnapshot.capturedAt
@@ -175,11 +207,14 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             return snapshot
         }
 
+        let isContextOnly = snapshot.isContextOnly
         return QuotaSnapshot(
-            primaryUsedPercent: snapshot.primaryUsedPercent,
-            primaryResetAt: snapshot.primaryResetAt,
-            secondaryUsedPercent: snapshot.secondaryUsedPercent,
-            secondaryResetAt: snapshot.secondaryResetAt,
+            primaryUsedPercent: isContextOnly ? previousSnapshot.primaryUsedPercent : snapshot.primaryUsedPercent,
+            primaryResetAt: isContextOnly ? previousSnapshot.primaryResetAt : snapshot.primaryResetAt,
+            primaryWindowMinutes: isContextOnly ? previousSnapshot.primaryWindowMinutes : snapshot.primaryWindowMinutes,
+            secondaryUsedPercent: isContextOnly ? previousSnapshot.secondaryUsedPercent : snapshot.secondaryUsedPercent,
+            secondaryResetAt: isContextOnly ? previousSnapshot.secondaryResetAt : snapshot.secondaryResetAt,
+            secondaryWindowMinutes: isContextOnly ? previousSnapshot.secondaryWindowMinutes : snapshot.secondaryWindowMinutes,
             contextUsedTokens: snapshot.contextUsedTokens ?? previousSnapshot.contextUsedTokens,
             contextWindowTokens: snapshot.contextWindowTokens ?? previousSnapshot.contextWindowTokens,
             capturedAt: snapshot.capturedAt

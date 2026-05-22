@@ -29,6 +29,77 @@ enum QuotaParser {
         return snapshot(fromRateLimits: rateLimits, info: info, capturedAt: resolvedCapturedAt)
     }
 
+    static func contextSnapshot(fromLine line: String, capturedAt: Date = Date()) -> QuotaSnapshot? {
+        guard let data = line.data(using: .utf8),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let payload = object["payload"] as? [String: Any],
+              payload["type"] as? String == "token_count" else {
+            return nil
+        }
+
+        let info = payload["info"] as? [String: Any]
+        let used = contextUsedTokens(from: info)
+        let window = doubleValue(info?["model_context_window"])
+        guard used != nil || window != nil else {
+            return nil
+        }
+
+        let resolvedCapturedAt = eventTimestamp(from: object) ?? capturedAt
+        return QuotaSnapshot(
+            primaryUsedPercent: 0,
+            primaryResetAt: Date.distantFuture,
+            primaryWindowMinutes: 0,
+            secondaryUsedPercent: 0,
+            secondaryResetAt: Date.distantFuture,
+            secondaryWindowMinutes: 0,
+            contextUsedTokens: used,
+            contextWindowTokens: window,
+            capturedAt: resolvedCapturedAt
+        )
+    }
+
+    static func snapshot(fromOAuthResponse data: Data, capturedAt: Date = Date()) -> QuotaSnapshot? {
+        guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return nil
+        }
+
+        let rateLimits: [String: Any]
+        if let rl = object["rate_limit"] as? [String: Any] {
+            rateLimits = normalizeOAuthRateLimits(rl)
+        } else if let wham = object["wham"] as? [String: Any] {
+            rateLimits = wham
+        } else if let rl = object["rate_limits"] as? [String: Any] {
+            rateLimits = rl
+        } else {
+            return nil
+        }
+
+        return snapshot(fromRateLimits: rateLimits, info: nil, capturedAt: capturedAt)
+    }
+
+    private static func normalizeOAuthRateLimits(_ rl: [String: Any]) -> [String: Any] {
+        var normalized = [String: Any]()
+
+        if let pw = rl["primary_window"] as? [String: Any] {
+            normalized["primary"] = normalizeOAuthWindow(pw)
+        }
+        if let sw = rl["secondary_window"] as? [String: Any] {
+            normalized["secondary"] = normalizeOAuthWindow(sw)
+        }
+
+        return normalized
+    }
+
+    private static func normalizeOAuthWindow(_ window: [String: Any]) -> [String: Any] {
+        var normalized = [String: Any]()
+        normalized["used_percent"] = doubleValue(window["used_percent"])
+        normalized["resets_at"] = timeIntervalValue(window["reset_at"])
+        if let seconds = doubleValue(window["limit_window_seconds"]) {
+            normalized["window_minutes"] = Int(seconds / 60)
+        }
+        return normalized
+    }
+
     static func snapshot(fromCodexRateLimitLogBody body: String, capturedAt: Date) -> QuotaSnapshot? {
         guard let eventRange = body.range(of: "websocket event: "),
               let jsonStart = body[eventRange.upperBound...].firstIndex(of: "{") else {
@@ -53,8 +124,6 @@ enum QuotaParser {
               let secondaryUsedPercent = doubleValue(secondary["used_percent"]),
               let primaryWindowMinutes = intValue(primary["window_minutes"]),
               let secondaryWindowMinutes = intValue(secondary["window_minutes"]),
-              primaryWindowMinutes == 300,
-              secondaryWindowMinutes == 10080,
               let primaryResetTimestamp = timeIntervalValue(primary["resets_at"] ?? primary["reset_at"]),
               let secondaryResetTimestamp = timeIntervalValue(secondary["resets_at"] ?? secondary["reset_at"]) else {
             return nil
@@ -63,8 +132,10 @@ enum QuotaParser {
         return QuotaSnapshot(
             primaryUsedPercent: primaryUsedPercent,
             primaryResetAt: Date(timeIntervalSince1970: primaryResetTimestamp),
+            primaryWindowMinutes: primaryWindowMinutes,
             secondaryUsedPercent: secondaryUsedPercent,
             secondaryResetAt: Date(timeIntervalSince1970: secondaryResetTimestamp),
+            secondaryWindowMinutes: secondaryWindowMinutes,
             contextUsedTokens: contextUsedTokens(from: info),
             contextWindowTokens: doubleValue(info?["model_context_window"]),
             capturedAt: capturedAt

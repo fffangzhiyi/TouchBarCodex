@@ -76,3 +76,62 @@ import Testing
     #expect(snapshot.contextWindowTokens == nil)
     #expect(snapshot.primaryResetAt.timeIntervalSince1970 == 1_779_430_554)
 }
+
+@Test func relaxesWindowMinutesEqualityCheck() throws {
+    let line = """
+    {"timestamp":"2026-05-22T14:00:00.000Z","type":"event_msg","payload":{"type":"token_count","rate_limits":{"primary":{"used_percent":50.0,"window_minutes":600,"resets_at":1779461743},"secondary":{"used_percent":30.0,"window_minutes":20160,"resets_at":1779976803}}}}
+    """
+
+    let snapshot = try #require(QuotaParser.snapshot(fromLine: line))
+
+    #expect(snapshot.primaryUsedPercent == 50.0)
+    #expect(snapshot.primaryWindowMinutes == 600)
+    #expect(snapshot.secondaryUsedPercent == 30.0)
+    #expect(snapshot.secondaryWindowMinutes == 20160)
+}
+
+@Test func contextSnapshotExtractsContextIndependentlyOfRateLimits() throws {
+    let line = """
+    {"timestamp":"2026-05-22T14:00:00.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":50000},"model_context_window":200000}}}
+    """
+
+    let snapshot = try #require(QuotaParser.contextSnapshot(fromLine: line))
+
+    #expect(snapshot.contextUsedTokens == 50_000)
+    #expect(snapshot.contextWindowTokens == 200_000)
+    #expect(snapshot.isContextOnly)
+}
+
+@Test func contextSnapshotReturnsNilWhenNoInfo() {
+    let line = """
+    {"timestamp":"2026-05-22T14:00:00.000Z","type":"event_msg","payload":{"type":"token_count","rate_limits":{"primary":{"used_percent":50.0,"window_minutes":300,"resets_at":1779461743}}}}
+    """
+
+    #expect(QuotaParser.contextSnapshot(fromLine: line) == nil)
+}
+
+@Test func parsesOAuthWhamResponse() throws {
+    let json = """
+    {"rate_limit":{"primary_window":{"used_percent":1,"limit_window_seconds":18000,"reset_at":1779482675},"secondary_window":{"used_percent":30,"limit_window_seconds":604800,"reset_at":1779976803}}}
+    """
+    let data = try #require(json.data(using: .utf8))
+
+    let snapshot = try #require(QuotaParser.snapshot(fromOAuthResponse: data))
+
+    #expect(snapshot.primaryUsedPercent == 1)
+    #expect(snapshot.primaryWindowMinutes == 300)
+    #expect(snapshot.secondaryUsedPercent == 30)
+    #expect(snapshot.secondaryWindowMinutes == 10080)
+}
+
+@Test func parsesOAuthResponseWithTopLevelRateLimits() throws {
+    let json = """
+    {"rate_limits":{"primary":{"used_percent":8.0,"window_minutes":300,"resets_at":1779461743},"secondary":{"used_percent":22.0,"window_minutes":10080,"resets_at":1779976803}}}
+    """
+    let data = try #require(json.data(using: .utf8))
+
+    let snapshot = try #require(QuotaParser.snapshot(fromOAuthResponse: data))
+
+    #expect(snapshot.primaryUsedPercent == 8.0)
+    #expect(snapshot.secondaryUsedPercent == 22.0)
+}
