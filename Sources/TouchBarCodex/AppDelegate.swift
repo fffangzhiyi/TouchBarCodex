@@ -57,9 +57,29 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func activateForCodex() {
         touchBarController.show()
-        touchBarController.update(with: lastSnapshot.map { QuotaViewModel.displayState(from: $0) } ?? QuotaViewModel.waitingState)
+
+        if let session = locator.locateActiveSession() {
+            currentSession = session
+            if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
+                lastSnapshot = snapshot
+                touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
+            } else if let snapshot = logReader.latestSnapshot() {
+                lastSnapshot = snapshot
+                touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
+            } else {
+                touchBarController.update(with: QuotaViewModel.waitingState)
+            }
+            reader.start(filePath: session.rolloutFilePath)
+        } else {
+            if let snapshot = logReader.latestSnapshot() {
+                lastSnapshot = snapshot
+                touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
+            } else {
+                touchBarController.update(with: QuotaViewModel.waitingState)
+            }
+        }
+
         startTimers()
-        refreshQuotaData()
     }
 
     private func deactivateForCodex() {
@@ -73,20 +93,15 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         clearStoredContext(updateTouchBar: false)
     }
 
-    private func refreshQuotaData() {
-        if let snapshot = logReader.latestSnapshot() {
-            handle(snapshot: snapshot)
-        }
-
-        refreshSession()
-    }
-
-    private func refreshSession() {
+    private func pollRefresh() {
         guard let session = locator.locateActiveSession() else {
-            currentSession = nil
-            reader.stop()
-            clearStoredContext(updateTouchBar: false)
-            touchBarController.update(with: QuotaViewModel.waitingState)
+            if lastSnapshot == nil {
+                if let snapshot = logReader.latestSnapshot() {
+                    handle(snapshot: snapshot)
+                } else {
+                    touchBarController.update(with: QuotaViewModel.waitingState)
+                }
+            }
             return
         }
 
@@ -94,7 +109,16 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             currentSession = session
             clearContextForSessionChange()
             reader.start(filePath: session.rolloutFilePath)
+            if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
+                handle(snapshot: snapshot)
+            }
             return
+        }
+
+        if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
+            handle(snapshot: snapshot)
+        } else if lastSnapshot == nil, let snapshot = logReader.latestSnapshot() {
+            handle(snapshot: snapshot)
         }
 
         reader.rereadTail(filePath: session.rolloutFilePath)
@@ -110,9 +134,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
-        pollTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
             Task { @MainActor in
-                self?.refreshQuotaData()
+                self?.pollRefresh()
             }
         }
     }

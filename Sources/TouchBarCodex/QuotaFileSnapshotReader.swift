@@ -1,8 +1,8 @@
 import Foundation
 
 enum QuotaFileSnapshotReader {
-    private static let defaultChunkSize = 256 * 1_024
-    private static let defaultMaxBytes = 16 * 1_024 * 1_024
+    private static let defaultChunkSize = 512 * 1_024
+    private static let defaultMaxBytes = 32 * 1_024 * 1_024
 
     static func latestSnapshot(
         filePath: String,
