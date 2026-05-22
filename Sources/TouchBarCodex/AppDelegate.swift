@@ -4,6 +4,7 @@ import Foundation
 @MainActor
 public final class AppDelegate: NSObject, NSApplicationDelegate {
     private let locator = CodexSessionLocator()
+    private let logReader = CodexRateLimitLogReader()
     private let reader = QuotaStreamReader()
     private let touchBarController = TouchBarController()
 
@@ -58,7 +59,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         touchBarController.show()
         touchBarController.update(with: lastSnapshot.map { QuotaViewModel.displayState(from: $0) } ?? QuotaViewModel.waitingState)
         startTimers()
-        refreshSession()
+        refreshQuotaData()
     }
 
     private func deactivateForCodex() {
@@ -69,6 +70,14 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         pollTimer = nil
         reader.stop()
         currentSession = nil
+    }
+
+    private func refreshQuotaData() {
+        if let snapshot = logReader.latestSnapshot() {
+            handle(snapshot: snapshot)
+        }
+
+        refreshSession()
     }
 
     private func refreshSession() {
@@ -98,14 +107,18 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
-        pollTimer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
             Task { @MainActor in
-                self?.refreshSession()
+                self?.refreshQuotaData()
             }
         }
     }
 
     private func handle(snapshot: QuotaSnapshot) {
+        if let lastSnapshot, snapshot.capturedAt < lastSnapshot.capturedAt {
+            return
+        }
+
         lastSnapshot = snapshot
         touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
     }

@@ -14,6 +14,12 @@
     "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor~partial.swiftmodule",
     "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swiftdeps"
   },
+  "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexRateLimitLogReader.swift": {
+    "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexRateLimitLogReader.d",
+    "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexRateLimitLogReader.swift.o",
+    "swiftmodule": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexRateLimitLogReader~partial.swiftmodule",
+    "swift-dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexRateLimitLogReader.swiftdeps"
+  },
   "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift": {
     "dependencies": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.d",
     "object": "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swift.o",

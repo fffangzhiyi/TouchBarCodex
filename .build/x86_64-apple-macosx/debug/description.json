@@ -36,6 +36,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexRateLimitLogReader.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift"
         },
         {
@@ -85,6 +89,7 @@
       "objects" : [
         "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/AppDelegate.swift.o",
         "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swift.o",
+        "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexRateLimitLogReader.swift.o",
         "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swift.o",
         "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/PrivateTouchBarSupport.swift.o",
         "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/QuotaModels.swift.o",
@@ -145,6 +150,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexRateLimitLogReader.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexSessionLocator.swift.o"
         },
         {
@@ -188,6 +197,7 @@
       "sources" : [
         "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/AppDelegate.swift",
         "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexAppMonitor.swift",
+        "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexRateLimitLogReader.swift",
         "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift",
         "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/PrivateTouchBarSupport.swift",
         "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaModels.swift",
@@ -478,6 +488,7 @@
       "-c",
       "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/AppDelegate.swift",
       "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexAppMonitor.swift",
+      "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexRateLimitLogReader.swift",
       "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift",
       "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/PrivateTouchBarSupport.swift",
       "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/QuotaModels.swift",
@@ -746,6 +757,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexRateLimitLogReader.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Boen/TouchBarCodex/Sources/TouchBarCodex/CodexSessionLocator.swift"
         },
         {
@@ -797,6 +812,10 @@
         {
           "kind" : "file",
           "name" : "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexRateLimitLogReader.swift.o"
         },
         {
           "kind" : "file",
@@ -869,6 +888,10 @@
         {
           "kind" : "file",
           "name" : "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexAppMonitor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Boen/TouchBarCodex/.build/x86_64-apple-macosx/debug/TouchBarCodex.build/CodexRateLimitLogReader.swift.o"
         },
         {
           "kind" : "file",

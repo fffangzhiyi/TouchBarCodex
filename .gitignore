@@ -1,0 +1,19 @@
+.DS_Store
+
+# SwiftPM build output
+.build/
+.build-*/
+
+# Local compiler/module caches
+.module-cache/
+
+# Xcode / Swift user state
+DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Debug logs and local runtime state
+*.log
+*.pid
+
