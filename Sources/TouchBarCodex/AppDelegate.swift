@@ -70,6 +70,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         pollTimer = nil
         reader.stop()
         currentSession = nil
+        clearStoredContext(updateTouchBar: false)
     }
 
     private func refreshQuotaData() {
@@ -84,12 +85,14 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let session = locator.locateActiveSession() else {
             currentSession = nil
             reader.stop()
+            clearStoredContext(updateTouchBar: false)
             touchBarController.update(with: QuotaViewModel.waitingState)
             return
         }
 
         if session != currentSession {
             currentSession = session
+            clearContextForSessionChange()
             reader.start(filePath: session.rolloutFilePath)
             return
         }
@@ -157,6 +160,25 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             contextWindowTokens: snapshot.contextWindowTokens ?? previousSnapshot.contextWindowTokens,
             capturedAt: snapshot.capturedAt
         )
+    }
+
+    private func clearContextForSessionChange() {
+        clearStoredContext(updateTouchBar: true)
+    }
+
+    private func clearStoredContext(updateTouchBar: Bool) {
+        guard let lastSnapshot else {
+            if updateTouchBar {
+                touchBarController.update(with: QuotaViewModel.waitingState)
+            }
+            return
+        }
+
+        let clearedSnapshot = lastSnapshot.clearingContext()
+        self.lastSnapshot = clearedSnapshot
+        if updateTouchBar {
+            touchBarController.update(with: QuotaViewModel.displayState(from: clearedSnapshot))
+        }
     }
 
     private func handleReaderUnavailable() {

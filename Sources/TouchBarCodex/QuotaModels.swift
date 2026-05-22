@@ -8,6 +8,18 @@ struct QuotaSnapshot: Equatable {
     let contextUsedTokens: Double?
     let contextWindowTokens: Double?
     let capturedAt: Date
+
+    func clearingContext() -> QuotaSnapshot {
+        QuotaSnapshot(
+            primaryUsedPercent: primaryUsedPercent,
+            primaryResetAt: primaryResetAt,
+            secondaryUsedPercent: secondaryUsedPercent,
+            secondaryResetAt: secondaryResetAt,
+            contextUsedTokens: nil,
+            contextWindowTokens: nil,
+            capturedAt: capturedAt
+        )
+    }
 }
 
 enum QuotaColor: Equatable {

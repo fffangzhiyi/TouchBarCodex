@@ -69,3 +69,25 @@ import Testing
     #expect(QuotaViewModel.unavailableState.contextPercentText == "[--]")
     #expect(QuotaViewModel.unavailableState.availability == .unavailable)
 }
+
+@Test func clearingContextPreservesGlobalQuotaData() {
+    let snapshot = QuotaSnapshot(
+        primaryUsedPercent: 25,
+        primaryResetAt: Date(timeIntervalSince1970: 2_000),
+        secondaryUsedPercent: 40,
+        secondaryResetAt: Date(timeIntervalSince1970: 3_000),
+        contextUsedTokens: 100_000,
+        contextWindowTokens: 200_000,
+        capturedAt: Date(timeIntervalSince1970: 1_000)
+    )
+
+    let cleared = snapshot.clearingContext()
+
+    #expect(cleared.primaryUsedPercent == snapshot.primaryUsedPercent)
+    #expect(cleared.primaryResetAt == snapshot.primaryResetAt)
+    #expect(cleared.secondaryUsedPercent == snapshot.secondaryUsedPercent)
+    #expect(cleared.secondaryResetAt == snapshot.secondaryResetAt)
+    #expect(cleared.contextUsedTokens == nil)
+    #expect(cleared.contextWindowTokens == nil)
+    #expect(cleared.capturedAt == snapshot.capturedAt)
+}

@@ -13,7 +13,7 @@ final class QuotaTouchBarView: NSView {
     private let countdownLabel = NSTextField(labelWithString: "--")
 
     init() {
-        super.init(frame: NSRect(x: 0, y: 0, width: 536, height: 30))
+        super.init(frame: NSRect(x: 0, y: 0, width: 608, height: 30))
         setup()
         update(with: QuotaViewModel.waitingState)
     }
@@ -41,13 +41,14 @@ final class QuotaTouchBarView: NSView {
 
         root.addArrangedSubview(group(label: "5H", progress: primaryProgress, percentLabel: primaryPercentLabel))
         root.addArrangedSubview(group(label: "Week", progress: secondaryProgress, percentLabel: secondaryPercentLabel))
-        root.addArrangedSubview(group(label: "Ctx", progress: contextProgress, percentLabel: contextPercentLabel))
 
         countdownLabel.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium)
         countdownLabel.textColor = .secondaryLabelColor
         countdownLabel.alignment = .left
         countdownLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         root.addArrangedSubview(countdownLabel)
+        root.addArrangedSubview(separator())
+        root.addArrangedSubview(group(label: "Ctx", progress: contextProgress, percentLabel: contextPercentLabel))
 
         addSubview(root)
         NSLayoutConstraint.activate([
@@ -81,5 +82,17 @@ final class QuotaTouchBarView: NSView {
         stack.addArrangedSubview(percentLabel)
 
         return stack
+    }
+
+    private func separator() -> NSView {
+        let view = NSView()
+        view.wantsLayer = true
+        view.layer?.backgroundColor = NSColor.white.cgColor
+        view.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            view.widthAnchor.constraint(equalToConstant: 1),
+            view.heightAnchor.constraint(equalToConstant: 18)
+        ])
+        return view
     }
 }
