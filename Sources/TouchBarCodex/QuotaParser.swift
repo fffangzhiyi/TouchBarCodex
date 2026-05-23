@@ -143,10 +143,13 @@ enum QuotaParser {
     }
 
     private static func contextUsedTokens(from info: [String: Any]?) -> Double? {
+        if let lastUsage = info?["last_token_usage"] as? [String: Any],
+           let tokens = doubleValue(lastUsage["input_tokens"]) {
+            return tokens
+        }
         guard let totalUsage = info?["total_token_usage"] as? [String: Any] else {
             return nil
         }
-
         return doubleValue(totalUsage["total_tokens"])
     }
 

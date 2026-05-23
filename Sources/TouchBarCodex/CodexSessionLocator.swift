@@ -114,6 +114,39 @@ final class CodexSessionLocator {
         )
     }
 
+    func locate(byThreadId threadId: String) -> CodexSession? {
+        let databaseURL = codexDirectory.appendingPathComponent("state_5.sqlite")
+        guard fileManager.fileExists(atPath: databaseURL.path) else {
+            return nil
+        }
+
+        let query = "SELECT rollout_path, updated_at_ms FROM threads WHERE id = '\(threadId)';"
+        guard let output = runSQLite(databaseURL: databaseURL, query: query) else {
+            return nil
+        }
+
+        let parts = output.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "|", omittingEmptySubsequences: false)
+        guard parts.count >= 2,
+              let updatedAt = Int64(parts[1]) else {
+            return nil
+        }
+
+        let rolloutPath = String(parts[0])
+        let resolvedPath = rolloutPath.hasPrefix("/")
+            ? rolloutPath
+            : codexDirectory.appendingPathComponent(rolloutPath).path
+
+        guard fileManager.fileExists(atPath: resolvedPath) else {
+            return nil
+        }
+
+        return CodexSession(
+            threadId: threadId,
+            rolloutFilePath: resolvedPath,
+            updatedAtMilliseconds: updatedAt
+        )
+    }
+
     private func threadId(fromRolloutFilename filename: String) -> String? {
         let prefix = "rollout-"
         let suffix = ".jsonl"

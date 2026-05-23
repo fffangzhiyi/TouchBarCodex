@@ -7,6 +7,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private let logReader = CodexRateLimitLogReader()
     private let reader = QuotaStreamReader()
     private let oauthReader = CodexOAuthQuotaReader()
+    private let sessionMonitor = CodexSessionMonitor()
     private let touchBarController = TouchBarController()
 
     private var appMonitor: CodexAppMonitor?
@@ -15,6 +16,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private var oauthTimer: Timer?
     private var currentSession: CodexSession?
     private var lastSnapshot: QuotaSnapshot?
+    private var monitoredThreadId: String?
 
     public override init() {
         super.init()
@@ -35,6 +37,12 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
+        sessionMonitor.onThreadChanged = { [weak self] threadId in
+            DispatchQueue.main.async {
+                self?.handleThreadChange(to: threadId)
+            }
+        }
+
         let monitor = CodexAppMonitor { [weak self] isActive in
             self?.handleCodexActivationChanged(isActive)
         }
@@ -46,6 +54,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         countdownTimer?.invalidate()
         pollTimer?.invalidate()
         oauthTimer?.invalidate()
+        sessionMonitor.stop()
         appMonitor?.stop()
         reader.stop()
     }
@@ -86,6 +95,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         startTimers()
+        sessionMonitor.start()
         refreshFromOAuth()
     }
 
@@ -98,6 +108,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         pollTimer = nil
         oauthTimer = nil
         reader.stop()
+        sessionMonitor.stop()
+        monitoredThreadId = nil
         currentSession = nil
     }
 
@@ -114,6 +126,12 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         if session != currentSession {
+            if let monitoredId = monitoredThreadId,
+               monitoredId == currentSession?.threadId,
+               session.threadId != monitoredId {
+                return
+            }
+            monitoredThreadId = nil
             currentSession = session
             clearContextForSessionChange()
             reader.start(filePath: session.rolloutFilePath)
@@ -152,6 +170,28 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             let merged = merge(snapshot: snapshot, into: lastSnapshot)
             lastSnapshot = merged
             touchBarController.update(with: QuotaViewModel.displayState(from: merged))
+        }
+    }
+
+    private func handleThreadChange(to threadId: String) {
+        guard let session = locator.locate(byThreadId: threadId),
+              session != currentSession else {
+            return
+        }
+
+        monitoredThreadId = threadId
+        currentSession = session
+        clearContextForSessionChange()
+        reader.start(filePath: session.rolloutFilePath)
+
+        if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
+            handle(snapshot: snapshot)
+            if lastSnapshot?.contextUsedTokens == nil,
+               let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+                handle(snapshot: ctxSnapshot)
+            }
+        } else if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+            handle(snapshot: ctxSnapshot)
         }
     }
 
