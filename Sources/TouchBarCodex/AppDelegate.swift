@@ -63,23 +63,23 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         if let session = locator.locateActiveSession() {
             currentSession = session
-            if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
-                handle(snapshot: ctxSnapshot)
-            }
             if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
-                lastSnapshot = snapshot
-                touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
+                handle(snapshot: snapshot)
+                if lastSnapshot?.contextUsedTokens == nil,
+                   let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+                    handle(snapshot: ctxSnapshot)
+                }
+            } else if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+                handle(snapshot: ctxSnapshot)
             } else if let snapshot = logReader.latestSnapshot() {
-                lastSnapshot = snapshot
-                touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
+                handle(snapshot: snapshot)
             } else {
                 touchBarController.update(with: QuotaViewModel.waitingState)
             }
             reader.start(filePath: session.rolloutFilePath)
         } else {
             if let snapshot = logReader.latestSnapshot() {
-                lastSnapshot = snapshot
-                touchBarController.update(with: QuotaViewModel.displayState(from: snapshot))
+                handle(snapshot: snapshot)
             } else {
                 touchBarController.update(with: QuotaViewModel.waitingState)
             }
@@ -99,7 +99,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         oauthTimer = nil
         reader.stop()
         currentSession = nil
-        clearStoredContext(updateTouchBar: false)
     }
 
     private func pollRefresh() {
@@ -118,17 +117,26 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             currentSession = session
             clearContextForSessionChange()
             reader.start(filePath: session.rolloutFilePath)
-            if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
-                handle(snapshot: ctxSnapshot)
-            }
             if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
                 handle(snapshot: snapshot)
+                if lastSnapshot?.contextUsedTokens == nil,
+                   let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+                    handle(snapshot: ctxSnapshot)
+                }
+            } else if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+                handle(snapshot: ctxSnapshot)
             }
             return
         }
 
         if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
             handle(snapshot: snapshot)
+            if lastSnapshot?.contextUsedTokens == nil,
+               let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+                handle(snapshot: ctxSnapshot)
+            }
+        } else if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
+            handle(snapshot: ctxSnapshot)
         } else if lastSnapshot == nil, let snapshot = logReader.latestSnapshot() {
             handle(snapshot: snapshot)
         }
