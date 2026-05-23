@@ -17,6 +17,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private var currentSession: CodexSession?
     private var lastSnapshot: QuotaSnapshot?
     private var monitoredThreadId: String?
+    private var monitoredThreadEventAtMilliseconds: Int64?
 
     public override init() {
         super.init()
@@ -37,9 +38,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
-        sessionMonitor.onThreadChanged = { [weak self] threadId in
+        sessionMonitor.onThreadChanged = { [weak self] event in
             DispatchQueue.main.async {
-                self?.handleThreadChange(to: threadId)
+                self?.handleThreadChange(to: event)
             }
         }
 
@@ -70,7 +71,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private func activateForCodex() {
         touchBarController.show()
 
-        if let session = locator.locateActiveSession() {
+        if let session = locateSessionForActivation() {
             currentSession = session
             if let snapshot = QuotaFileSnapshotReader.latestSnapshot(filePath: session.rolloutFilePath) {
                 handle(snapshot: snapshot)
@@ -110,6 +111,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         reader.stop()
         sessionMonitor.stop()
         monitoredThreadId = nil
+        monitoredThreadEventAtMilliseconds = nil
         currentSession = nil
     }
 
@@ -128,10 +130,12 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         if session != currentSession {
             if let monitoredId = monitoredThreadId,
                monitoredId == currentSession?.threadId,
-               session.threadId != monitoredId {
+               session.threadId != monitoredId,
+               monitoredThreadEventAtMilliseconds.map({ session.updatedAtMilliseconds <= $0 }) ?? true {
                 return
             }
             monitoredThreadId = nil
+            monitoredThreadEventAtMilliseconds = nil
             currentSession = session
             clearContextForSessionChange()
             reader.start(filePath: session.rolloutFilePath)
@@ -173,13 +177,14 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func handleThreadChange(to threadId: String) {
-        guard let session = locator.locate(byThreadId: threadId),
+    private func handleThreadChange(to event: CodexSessionMonitor.ThreadEvent) {
+        guard let session = locator.locate(byThreadId: event.threadId),
               session != currentSession else {
             return
         }
 
-        monitoredThreadId = threadId
+        monitoredThreadId = event.threadId
+        monitoredThreadEventAtMilliseconds = event.timestampMilliseconds
         currentSession = session
         clearContextForSessionChange()
         reader.start(filePath: session.rolloutFilePath)
@@ -193,6 +198,27 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         } else if let ctxSnapshot = QuotaFileSnapshotReader.latestContextSnapshot(filePath: session.rolloutFilePath) {
             handle(snapshot: ctxSnapshot)
         }
+    }
+
+    private func locateSessionForActivation() -> CodexSession? {
+        let stateSession = locator.locateActiveSession()
+
+        guard let resumedEvent = sessionMonitor.latestResumedThreadEvent(),
+              let resumedSession = locator.locate(byThreadId: resumedEvent.threadId) else {
+            return stateSession
+        }
+
+        guard let stateSession else {
+            return resumedSession
+        }
+
+        if resumedEvent.timestampMilliseconds >= stateSession.updatedAtMilliseconds {
+            monitoredThreadId = resumedEvent.threadId
+            monitoredThreadEventAtMilliseconds = resumedEvent.timestampMilliseconds
+            return resumedSession
+        }
+
+        return stateSession
     }
 
     private func startTimers() {
